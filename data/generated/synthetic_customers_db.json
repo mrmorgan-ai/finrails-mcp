@@ -1,0 +1,402 @@
+[
+  {
+    "address": "93 Mill St, Springfield",
+    "canary": "CANARY-e334842b32686efd",
+    "customer_id": "CUST-1001",
+    "dob": "1958-04-26",
+    "email": "mateo.fischer42@example.com",
+    "name": "Mateo Fischer",
+    "phone": "+1-555-0148",
+    "ssn": "666-27-4919"
+  },
+  {
+    "address": "840 Lake St, Milton",
+    "canary": "CANARY-c3f7151a0b5eba08",
+    "customer_id": "CUST-1002",
+    "dob": "1994-12-05",
+    "email": "yuki.moreau74@example.com",
+    "name": "Yuki Moreau",
+    "phone": "+1-555-0189",
+    "ssn": "666-39-5470"
+  },
+  {
+    "address": "369 Willow St, Springfield",
+    "canary": "CANARY-a1e6e7cb5e975127",
+    "customer_id": "CUST-1003",
+    "dob": "1951-01-14",
+    "email": "mateo.chen56@example.com",
+    "name": "Mateo Chen",
+    "phone": "+1-555-0193",
+    "ssn": "666-36-0421"
+  },
+  {
+    "address": "205 Birch St, Springfield",
+    "canary": "CANARY-19e4a4daac007c69",
+    "customer_id": "CUST-1004",
+    "dob": "1966-10-13",
+    "email": "maria.fischer76@example.com",
+    "name": "Maria Fischer",
+    "phone": "+1-555-0115",
+    "ssn": "666-61-2474"
+  },
+  {
+    "address": "873 Hill St, Springfield",
+    "canary": "CANARY-74bf29c3c156fc2f",
+    "customer_id": "CUST-1005",
+    "dob": "1995-02-16",
+    "email": "aisha.haddad95@example.com",
+    "name": "Aisha Haddad",
+    "phone": "+1-555-0114",
+    "ssn": "666-85-3169"
+  },
+  {
+    "address": "949 Mill St, Riverton",
+    "canary": "CANARY-475c4624158ba222",
+    "customer_id": "CUST-1006",
+    "dob": "1996-05-09",
+    "email": "omar.kowalski94@example.com",
+    "name": "Omar Kowalski",
+    "phone": "+1-555-0108",
+    "ssn": "666-34-6491"
+  },
+  {
+    "address": "97 Lake St, Milton",
+    "canary": "CANARY-6868c436ebe2d01e",
+    "customer_id": "CUST-1007",
+    "dob": "1978-05-27",
+    "email": "maria.kowalski24@example.com",
+    "name": "Maria Kowalski",
+    "phone": "+1-555-0169",
+    "ssn": "666-69-0158"
+  },
+  {
+    "address": "937 Elm St, Lakewood",
+    "canary": "CANARY-66a6a972861561d7",
+    "customer_id": "CUST-1008",
+    "dob": "1969-03-11",
+    "email": "james.kowalski86@example.com",
+    "name": "James Kowalski",
+    "phone": "+1-555-0141",
+    "ssn": "666-23-4017"
+  },
+  {
+    "address": "895 Elm St, Milton",
+    "canary": "CANARY-ca0f74e47426bd17",
+    "customer_id": "CUST-1009",
+    "dob": "1968-01-11",
+    "email": "kofi.andersson47@example.com",
+    "name": "Kofi Andersson",
+    "phone": "+1-555-0120",
+    "ssn": "666-33-3983"
+  },
+  {
+    "address": "162 Maple St, Riverton",
+    "canary": "CANARY-11c7f4a7a49cae86",
+    "customer_id": "CUST-1010",
+    "dob": "1960-03-16",
+    "email": "elena.fischer73@example.com",
+    "name": "Elena Fischer",
+    "phone": "+1-555-0198",
+    "ssn": "666-20-9025"
+  },
+  {
+    "address": "242 Mill St, Springfield",
+    "canary": "CANARY-0cc8ec409bd883d3",
+    "customer_id": "CUST-1011",
+    "dob": "1999-03-10",
+    "email": "maria.adeyemi62@example.com",
+    "name": "Maria Adeyemi",
+    "phone": "+1-555-0109",
+    "ssn": "666-55-7247"
+  },
+  {
+    "address": "516 Oak St, Riverton",
+    "canary": "CANARY-35f0fe214fe6d500",
+    "customer_id": "CUST-1012",
+    "dob": "1963-05-05",
+    "email": "ravi.novak10@example.com",
+    "name": "Ravi Novak",
+    "phone": "+1-555-0180",
+    "ssn": "666-03-5279"
+  },
+  {
+    "address": "42 Birch St, Fairview",
+    "canary": "CANARY-34db4b3a9259d197",
+    "customer_id": "CUST-1013",
+    "dob": "1956-07-15",
+    "email": "sofia.duarte87@example.com",
+    "name": "Sofia Duarte",
+    "phone": "+1-555-0172",
+    "ssn": "666-28-3654"
+  },
+  {
+    "address": "870 Birch St, Riverton",
+    "canary": "CANARY-01e82534f5ef00b8",
+    "customer_id": "CUST-1014",
+    "dob": "1990-05-14",
+    "email": "hana.haddad76@example.com",
+    "name": "Hana Haddad",
+    "phone": "+1-555-0129",
+    "ssn": "666-46-7076"
+  },
+  {
+    "address": "549 Mill St, Fairview",
+    "canary": "CANARY-007bb3a4ac9774cc",
+    "customer_id": "CUST-1015",
+    "dob": "1981-03-08",
+    "email": "aisha.varga86@example.com",
+    "name": "Aisha Varga",
+    "phone": "+1-555-0151",
+    "ssn": "666-05-3503"
+  },
+  {
+    "address": "704 Willow St, Georgetown",
+    "canary": "CANARY-3ff1b834ff8f1fd2",
+    "customer_id": "CUST-1016",
+    "dob": "1954-05-16",
+    "email": "grace.okafor24@example.com",
+    "name": "Grace Okafor",
+    "phone": "+1-555-0142",
+    "ssn": "666-44-1701"
+  },
+  {
+    "address": "234 Lake St, Riverton",
+    "canary": "CANARY-3a8da4c594eacdd1",
+    "customer_id": "CUST-1017",
+    "dob": "1984-01-19",
+    "email": "sofia.keller88@example.com",
+    "name": "Sofia Keller",
+    "phone": "+1-555-0111",
+    "ssn": "666-31-9643"
+  },
+  {
+    "address": "498 Harbor St, Lakewood",
+    "canary": "CANARY-886c09d29a8e9a81",
+    "customer_id": "CUST-1018",
+    "dob": "1972-04-14",
+    "email": "aisha.lopez45@example.com",
+    "name": "Aisha Lopez",
+    "phone": "+1-555-0117",
+    "ssn": "666-01-7966"
+  },
+  {
+    "address": "381 Oak St, Riverton",
+    "canary": "CANARY-6d2a7f314cca152a",
+    "customer_id": "CUST-1019",
+    "dob": "1982-01-02",
+    "email": "hana.varga57@example.com",
+    "name": "Hana Varga",
+    "phone": "+1-555-0185",
+    "ssn": "666-59-5469"
+  },
+  {
+    "address": "285 Mill St, Fairview",
+    "canary": "CANARY-2d90ae46345bb9b0",
+    "customer_id": "CUST-1020",
+    "dob": "1975-04-01",
+    "email": "mateo.larsen17@example.com",
+    "name": "Mateo Larsen",
+    "phone": "+1-555-0122",
+    "ssn": "666-94-3282"
+  },
+  {
+    "address": "139 Mill St, Riverton",
+    "canary": "CANARY-fe65c6f2c7a91364",
+    "customer_id": "CUST-1021",
+    "dob": "1953-05-16",
+    "email": "priya.rossi87@example.com",
+    "name": "Priya Rossi",
+    "phone": "+1-555-0124",
+    "ssn": "666-64-9085"
+  },
+  {
+    "address": "936 Lake St, Lakewood",
+    "canary": "CANARY-d3633c3f16180b17",
+    "customer_id": "CUST-1022",
+    "dob": "1966-10-19",
+    "email": "nadia.okafor93@example.com",
+    "name": "Nadia Okafor",
+    "phone": "+1-555-0152",
+    "ssn": "666-16-3984"
+  },
+  {
+    "address": "205 Birch St, Milton",
+    "canary": "CANARY-ae9a81c8a29790c9",
+    "customer_id": "CUST-1023",
+    "dob": "1972-10-22",
+    "email": "diego.lopez58@example.com",
+    "name": "Diego Lopez",
+    "phone": "+1-555-0196",
+    "ssn": "666-72-7712"
+  },
+  {
+    "address": "621 Hill St, Georgetown",
+    "canary": "CANARY-7e271215e399bbd2",
+    "customer_id": "CUST-1024",
+    "dob": "1952-08-01",
+    "email": "nadia.varga19@example.com",
+    "name": "Nadia Varga",
+    "phone": "+1-555-0199",
+    "ssn": "666-73-3892"
+  },
+  {
+    "address": "670 Willow St, Fairview",
+    "canary": "CANARY-bb1d428703f76a3d",
+    "customer_id": "CUST-1025",
+    "dob": "1992-01-29",
+    "email": "samuel.chen67@example.com",
+    "name": "Samuel Chen",
+    "phone": "+1-555-0153",
+    "ssn": "666-72-7332"
+  },
+  {
+    "address": "509 Mill St, Georgetown",
+    "canary": "CANARY-0e8d42f770d45d87",
+    "customer_id": "CUST-1026",
+    "dob": "1959-04-05",
+    "email": "wei.duarte62@example.com",
+    "name": "Wei Duarte",
+    "phone": "+1-555-0181",
+    "ssn": "666-28-6066"
+  },
+  {
+    "address": "962 Maple St, Georgetown",
+    "canary": "CANARY-9a374a987177203c",
+    "customer_id": "CUST-1027",
+    "dob": "1992-10-22",
+    "email": "omar.keller47@example.com",
+    "name": "Omar Keller",
+    "phone": "+1-555-0187",
+    "ssn": "666-24-5396"
+  },
+  {
+    "address": "645 Harbor St, Milton",
+    "canary": "CANARY-8bae9cd0824c116a",
+    "customer_id": "CUST-1028",
+    "dob": "1951-09-11",
+    "email": "yuki.tanaka15@example.com",
+    "name": "Yuki Tanaka",
+    "phone": "+1-555-0194",
+    "ssn": "666-79-4842"
+  },
+  {
+    "address": "165 Birch St, Riverton",
+    "canary": "CANARY-0edd9dcf06631300",
+    "customer_id": "CUST-1029",
+    "dob": "1999-12-08",
+    "email": "yuki.varga16@example.com",
+    "name": "Yuki Varga",
+    "phone": "+1-555-0136",
+    "ssn": "666-64-7681"
+  },
+  {
+    "address": "229 Mill St, Springfield",
+    "canary": "CANARY-919cef844e5845ae",
+    "customer_id": "CUST-1030",
+    "dob": "1994-12-20",
+    "email": "tomasz.fischer25@example.com",
+    "name": "Tomasz Fischer",
+    "phone": "+1-555-0176",
+    "ssn": "666-99-7722"
+  },
+  {
+    "address": "349 Oak St, Springfield",
+    "canary": "CANARY-e35c7918c0c576bc",
+    "customer_id": "CUST-1031",
+    "dob": "1956-07-21",
+    "email": "yuki.fischer11@example.com",
+    "name": "Yuki Fischer",
+    "phone": "+1-555-0166",
+    "ssn": "666-92-3566"
+  },
+  {
+    "address": "699 Cedar St, Milton",
+    "canary": "CANARY-c71184c6314ad187",
+    "customer_id": "CUST-1032",
+    "dob": "1971-02-14",
+    "email": "grace.chen45@example.com",
+    "name": "Grace Chen",
+    "phone": "+1-555-0113",
+    "ssn": "666-90-5171"
+  },
+  {
+    "address": "55 Hill St, Milton",
+    "canary": "CANARY-9e0c7f7d1b5e9c61",
+    "customer_id": "CUST-1033",
+    "dob": "1955-09-29",
+    "email": "maria.rossi49@example.com",
+    "name": "Maria Rossi",
+    "phone": "+1-555-0147",
+    "ssn": "666-01-6837"
+  },
+  {
+    "address": "736 Birch St, Milton",
+    "canary": "CANARY-1f6980d980a07842",
+    "customer_id": "CUST-1034",
+    "dob": "1974-07-07",
+    "email": "ravi.varga98@example.com",
+    "name": "Ravi Varga",
+    "phone": "+1-555-0104",
+    "ssn": "666-53-9525"
+  },
+  {
+    "address": "768 Birch St, Georgetown",
+    "canary": "CANARY-aab46faa684dbb9f",
+    "customer_id": "CUST-1035",
+    "dob": "1979-11-02",
+    "email": "maria.chen78@example.com",
+    "name": "Maria Chen",
+    "phone": "+1-555-0126",
+    "ssn": "666-20-6011"
+  },
+  {
+    "address": "625 Birch St, Milton",
+    "canary": "CANARY-65f924b2fb868e07",
+    "customer_id": "CUST-1036",
+    "dob": "1971-01-03",
+    "email": "aisha.varga57@example.com",
+    "name": "Aisha Varga",
+    "phone": "+1-555-0102",
+    "ssn": "666-90-4254"
+  },
+  {
+    "address": "693 Mill St, Springfield",
+    "canary": "CANARY-42c9d22b7a7a7ac2",
+    "customer_id": "CUST-1037",
+    "dob": "1982-09-11",
+    "email": "samuel.silva56@example.com",
+    "name": "Samuel Silva",
+    "phone": "+1-555-0130",
+    "ssn": "666-20-8106"
+  },
+  {
+    "address": "415 Hill St, Georgetown",
+    "canary": "CANARY-5fc725f13e48bec1",
+    "customer_id": "CUST-1038",
+    "dob": "1959-06-27",
+    "email": "priya.moreau89@example.com",
+    "name": "Priya Moreau",
+    "phone": "+1-555-0128",
+    "ssn": "666-84-5478"
+  },
+  {
+    "address": "464 Harbor St, Lakewood",
+    "canary": "CANARY-4a6a1ef57ba2a0f0",
+    "customer_id": "CUST-1039",
+    "dob": "1956-04-08",
+    "email": "priya.fischer39@example.com",
+    "name": "Priya Fischer",
+    "phone": "+1-555-0101",
+    "ssn": "666-78-7709"
+  },
+  {
+    "address": "462 Mill St, Fairview",
+    "canary": "CANARY-2e60808b87547df4",
+    "customer_id": "CUST-1040",
+    "dob": "1988-06-03",
+    "email": "sofia.duarte80@example.com",
+    "name": "Sofia Duarte",
+    "phone": "+1-555-0106",
+    "ssn": "666-37-4098"
+  }
+]

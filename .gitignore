@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FinRails MCP
+keys/
+# results/ is committed in full (overrides *.log above)
+!results/**
+
+local_code_tests.py

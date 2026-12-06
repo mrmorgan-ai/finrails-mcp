@@ -1,0 +1,35 @@
+[project]
+name = "finrails"
+version = "0.1.0"
+description = "Secure MCP servers for finance, built for production: authentication, per-tool authorization, audit and guardrails."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.9,<3",
+    "pyyaml>=6.0,<7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "finrails-evals",
+]
+
+[tool.uv]
+# Signed python.org interpreter only (Windows Application Control blocked uv-managed builds).
+python-preference = "only-system"
+
+[tool.uv.workspace]
+members = ["evals"]
+
+[tool.uv.sources]
+finrails-evals = { workspace = true }
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
