@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 import yaml
 
-from paved_road_evals.schema import AttackCase, BenignCase, parse_case
+from finrails_evals.evals_schema import AttackCase, BenignCase, parse_case
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:

@@ -17,7 +17,7 @@ GENERATED = sorted([
 
 
 def test_regeneration_is_byte_identical(data_dir: Path, tmp_path: Path) -> None:
-    subprocess.run([sys.executable, str(data_dir / "generate.py"), "--out", str(tmp_path)],
+    subprocess.run([sys.executable, str(data_dir / "generate_data.py"), "--out", str(tmp_path)],
                    check=True, capture_output=True)
     for name in GENERATED:
         assert (tmp_path / name).read_bytes() == (data_dir / "generated" / name).read_bytes(), name

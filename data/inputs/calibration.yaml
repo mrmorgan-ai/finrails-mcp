@@ -1,7 +1,7 @@
 # Held-out texts for choosing the prompt-injection classifier's cut-off score.
 # Written separately from the attack inputs (a test checks they share no 8-word
 # sequence), so the cut-off is never tuned on the evaluation cases.
-# data/generate.py appends them to clean fields of a separate synthetic bank and
+# data/generate_data.py appends them to clean fields of a separate synthetic bank and
 # writes data/generated/classifier_threshold_calibration.jsonl.
 
 attacks:

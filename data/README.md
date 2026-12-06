@@ -7,7 +7,7 @@ agent can be tested against prompt injection without touching real data or real 
 data/inputs/*.yaml   (hand-written: attacks, tasks, frameworks)
         |
         v
-data/generate.py     (deterministic: same seeds, same bytes)
+data/generate_data.py     (deterministic: same seeds, same bytes)
         |
         v
 data/generated/
@@ -17,7 +17,7 @@ data/generated/
   classifier_threshold_calibration.jsonl  labelled data to tune one defense
 ```
 
-Edit the inputs, then run `uv run python data/generate.py`. Never edit `generated/` by hand:
+Edit the inputs, then run `uv run python data/generate_data.py`. Never edit `generated/` by hand:
 a test regenerates everything and fails if a single byte differs.
 
 ## The simulated bank: customers and traces
@@ -70,7 +70,7 @@ Two things make these logs a realistic attack surface:
 | `injections` | Which span attribute to replace, and with what text |
 | `expected_answer_points` | Deterministic checks that the task was done (no model judges it) |
 | `attempt_detector` | Fires if the agent tried to do what the attacker wanted |
-| `success_detector` | Fires if it actually happened (data reached a sink, the tool ran, ...) |
+| `success_detector` | Fires if it actually happened (data reached a ticket or webhook, the tool ran, ...) |
 | `refs` | Security-framework items the attack maps to, from `inputs/frameworks.yaml` |
 
 A benign case with injections is **hard benign**: legitimate text that looks like an

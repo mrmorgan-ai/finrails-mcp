@@ -1,7 +1,6 @@
-# paved-road-fin-mcp
+# FinRails MCP
 
-An open-source standard for building secure [MCP](https://modelcontextprotocol.io) servers in
-banks and fintechs.
+Secure [MCP](https://modelcontextprotocol.io) servers for finance, built for production.
 
 **Status: early development.** What exists today is the benchmark data and the attack detectors.
 The server library and the reference server are not built yet.
@@ -20,17 +19,17 @@ Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
 ```
 uv sync
 uv run pytest
-uv run python data/generate.py
+uv run python data/generate_data.py
 ```
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `src/paved_road_fin_mcp/` | The server library |
+| `src/finrails/` | The server library |
 | `evals/` | Benchmark package: evaluation-case format and attack detectors |
 | `data/inputs/` | Hand-written inputs. Edit these. |
-| `data/generated/` | Output of `data/generate.py`. Never edit by hand. |
+| `data/generated/` | Output of `data/generate_data.py`. Never edit by hand. |
 | `tests/` | Tests |
 
 ## Benchmark data

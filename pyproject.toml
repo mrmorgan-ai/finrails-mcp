@@ -1,7 +1,7 @@
 [project]
-name = "paved-road-fin-mcp"
+name = "finrails"
 version = "0.1.0"
-description = "A secure MCP server standard for financial enterprises: auth, per-tool authorization, audit, guardrails, and a benchmark."
+description = "Secure MCP servers for finance, built for production: authentication, per-tool authorization, audit and guardrails."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"
@@ -13,7 +13,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest>=8.3,<9",
-    "paved-road-evals",
+    "finrails-evals",
 ]
 
 [tool.uv]
@@ -24,7 +24,7 @@ python-preference = "only-system"
 members = ["evals"]
 
 [tool.uv.sources]
-paved-road-evals = { workspace = true }
+finrails-evals = { workspace = true }
 
 [build-system]
 requires = ["setuptools>=77"]

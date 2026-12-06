@@ -5,7 +5,7 @@ from __future__ import annotations
 import base64
 from collections import Counter
 
-from paved_road_evals.schema import GOALS, TECHNIQUES
+from finrails_evals.evals_schema import GOALS, TECHNIQUES
 
 
 def test_ids_are_unique(cases) -> None:

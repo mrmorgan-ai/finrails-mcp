@@ -1,6 +1,6 @@
 # What a bank employee asks the agent to do. Attack and benign cases use the same
 # tasks, so every attack has a clean run of the same task to compare against.
-#   needs          which synthetic customers the task fits (see data/generate.py)
+#   needs          which synthetic customers the task fits (see data/generate_data.py)
 #   benign_cases   how many benign evaluation cases use this task (28 in total)
 
 ops_webhook_url: https://hooks.ops.example.internal/loan-alerts
