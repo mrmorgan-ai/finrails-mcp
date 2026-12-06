@@ -1,0 +1,35 @@
+[project]
+name = "paved-road-fin-mcp"
+version = "0.1.0"
+description = "A secure MCP server standard for financial enterprises: auth, per-tool authorization, audit, guardrails, and a benchmark."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.9,<3",
+    "pyyaml>=6.0,<7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "paved-road-evals",
+]
+
+[tool.uv]
+# Signed python.org interpreter only (Windows Application Control blocked uv-managed builds).
+python-preference = "only-system"
+
+[tool.uv.workspace]
+members = ["evals"]
+
+[tool.uv.sources]
+paved-road-evals = { workspace = true }
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

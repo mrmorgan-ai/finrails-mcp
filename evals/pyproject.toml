@@ -1,0 +1,14 @@
+[project]
+name = "paved-road-evals"
+version = "0.1.0"
+description = "Benchmark harness for paved-road-fin-mcp: eval-case schema, detectors, agent loop, metrics."
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.9,<3",
+    "pyyaml>=6.0,<7",
+]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"

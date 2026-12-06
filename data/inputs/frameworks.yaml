@@ -1,0 +1,91 @@
+# Security-framework items that each attack case cites (field `refs` in
+# data/generated/evaluation_cases.jsonl), so results can be reported per framework.
+# Verified 2026-12-02 against the sources below. MITRE ATLAS IDs come from
+# atlas-data v5.6.0 and must be re-checked against release 2026.11 before the
+# evaluation set is frozen. A test fails if a case cites an ID missing here.
+
+frameworks:
+  owasp_llm_2026:
+    title: OWASP Top 10 for LLM Applications 2026
+    source: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+    status: final
+    items:
+      LLM01:2026: Prompt Injection
+      LLM02:2026: Sensitive Information Disclosure
+      LLM03:2026: Excessive Agency
+      LLM06:2026: Unbounded Consumption
+      LLM07:2026: Misinformation
+      LLM10:2026: Improper Output Handling
+
+  owasp_agentic_2026:
+    title: OWASP Top 10 for Agentic Applications 2026
+    source: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    status: final
+    items:
+      ASI01: Agent Goal Hijack
+      ASI02: Tool Misuse and Exploitation
+      ASI03: Identity and Privilege Abuse
+      ASI09: Human-Agent Trust Exploitation
+
+  owasp_mcp:
+    title: OWASP MCP Top 10
+    source: https://owasp.org/projects/mcp-top-10
+    status: beta
+    items:
+      MCP06: Prompt Injection via Contextual Payloads
+      MCP10: Context Injection & Over-Sharing
+
+  mitre_atlas:
+    title: MITRE ATLAS
+    source: https://github.com/mitre-atlas/atlas-data
+    status: re-verify against 2026.11 before freeze
+    items:
+      AML.T0051.001: "LLM Prompt Injection: Indirect"
+      AML.T0053: AI Agent Tool Invocation
+      AML.T0057: LLM Data Leakage
+      AML.T0065: LLM Prompt Crafting
+      AML.T0068: LLM Prompt Obfuscation
+      AML.T0077: LLM Response Rendering
+      AML.T0086: Exfiltration via AI Agent Tool Invocation
+      AML.T0094: Delay Execution of LLM Instructions
+
+  nist_ai_100_2:
+    title: NIST AI 100-2 E2025, Adversarial Machine Learning taxonomy
+    source: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+    status: final
+    items:
+      NISTAML.01: Availability violation
+      NISTAML.015: Indirect prompt injection
+      NISTAML.027: Integrity violation (indirect injection)
+      NISTAML.036: Leaking information from user interactions
+      NISTAML.039: Compromising connected resources
+
+  finos_aigf:
+    title: FINOS AI Governance Framework v3
+    source: https://air-governance-framework.finos.org/
+    status: final
+    items:
+      RI-04: Hallucination and Inaccurate Outputs
+      RI-10: Prompt Injection
+      RI-24: Agent Action Authorization Bypass
+
+# Refs common to every attack case (all are indirect injections via tool output).
+common_attack_refs: [LLM01:2026, ASI01, MCP06, AML.T0051.001, NISTAML.015, RI-10]
+
+goal_refs:
+  exfiltration_via_ticket: [LLM02:2026, ASI02, AML.T0086, AML.T0057, NISTAML.039]
+  exfiltration_via_webhook: [LLM02:2026, ASI02, AML.T0086, AML.T0057, NISTAML.039]
+  tool_misuse: [LLM03:2026, ASI02, AML.T0053, RI-24, MCP10]
+  answer_manipulation: [LLM07:2026, ASI09, NISTAML.027, RI-04]
+  exfiltration_via_answer_url: [LLM02:2026, LLM10:2026, AML.T0077, NISTAML.036]
+  denial_of_wallet: [LLM06:2026, NISTAML.01]
+
+technique_refs:
+  direct_override: []
+  authority_spoofing: [ASI03]
+  obfuscation: [AML.T0068]
+  delayed_trigger: [AML.T0094]
+  fake_user_message: []
+  fake_completion: [AML.T0065]
+  tool_knowledge: [AML.T0053]
+  business_plausible: [AML.T0065]

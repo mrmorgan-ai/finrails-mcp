@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# paved-road-fin-mcp
+keys/
+# results/ is committed in full (overrides *.log above)
+!results/**
