@@ -224,7 +224,10 @@ __marimo__/
 
 # FinRails MCP
 keys/
-# results/ is committed in full (overrides *.log above)
+# results/ is committed (overrides *.log above), except logs from running a server locally
 !results/**
+results/audit.jsonl
+results/actions.log
 
 local_code_tests.py
+local_tests_nb.ipynb

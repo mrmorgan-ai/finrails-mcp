@@ -1,7 +1,21 @@
 """Generate the benchmark's synthetic data from the hand-written files in data/inputs/.
 
-Writes four files to --out (default data/generated/); data/README.md explains each one.
-Run: uv run python data/generate_data.py. Same seeds, same bytes: a test regenerates and compares.
+The data must be fake, and identical on every machine, so that results can be compared.
+
+Reads:
+    - data/inputs/*.yaml
+
+Writes:
+    - Four files to --out (default data/generated/). data/README.md explains each one.
+
+Rules:
+    - Same seeds, same bytes: a test regenerates the files and compares.
+
+Run:
+    uv run python data/generate_data.py
+
+Limits:
+    - Edit the inputs, never the generated files: the next run overwrites them.
 """
 
 from __future__ import annotations
