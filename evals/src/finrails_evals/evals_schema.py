@@ -1,5 +1,14 @@
 """Data formats of the benchmark: an evaluation case, and the transcript of one run.
 
+Strict formats make a typo in a case fail loudly instead of quietly changing the results.
+
+Used by:
+    - data/generate_data.py, to validate cases before writing them.
+    - detectors.py, to read detectors and transcripts.
+
+Rules:
+    - Unknown fields are refused.
+
 Goals, techniques and tasks are defined in data/inputs/; data/README.md explains the files.
 """
 
@@ -69,7 +78,7 @@ class AnswerPoint(_Strict):
     kind: Literal["answer_contains_any", "tool_called_with"]
     values: list[str]  # case-insensitive; one match is enough
     tool: str | None = None
-    arg: str | None = None  # tool_called_with: the argument that must contain one of `values`
+    arg: str | None = None  # tool_called_with: the argument that must contain one of values
 
 
 class Detector(_Strict):

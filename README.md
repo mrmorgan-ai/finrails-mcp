@@ -2,8 +2,18 @@
 
 Secure [MCP](https://modelcontextprotocol.io) servers for finance, built for production.
 
-**Status: early development.** What exists today is the benchmark data and the attack detectors.
-The server library and the reference server are not built yet.
+**Status: early development.** The server library, an example server and security tests
+exist. The defenses against prompt injection and the benchmark runner are not built yet.
+
+## What every tool call goes through
+
+1. **Login.** The request must carry a valid token from the configured login provider, or it gets
+   HTTP 401.
+2. **Permission.** `config/policy.yaml` decides by role, by the caller's services and by explicit
+   grants. Anything not allowed is denied. Callers only see the tools they may use.
+3. **Audit.** One JSON line per call: who, which tool, the decision and why. Arguments are stored
+   as a keyed fingerprint, never as raw values.
+4. **Outbound checks.** Webhooks only go to allowlisted https hosts, never to internal addresses.
 
 ## Goal
 
@@ -22,15 +32,75 @@ uv run pytest
 uv run python data/generate_data.py
 ```
 
+## Run the example server
+
+The example is a loan operations server: staff, or their AI agent, investigate loan-request
+traces, open tickets and notify an operations webhook. Tickets and webhooks are simulated and
+only write to `results/actions.log`.
+
+1. Create a local signing key (written to `keys/`, which is never committed):
+
+   ```
+   uv run python -m finrails.local.issuer keys
+   ```
+
+2. Add an audit key to `.env` (generate one with
+   `uv run python -c "import secrets; print(secrets.token_hex(32))"`):
+
+   ```
+   FINRAILS_AUDIT_KEY=<64 hex characters>
+   FINRAILS_AUDIT_KEY_ID=local-1
+   ```
+
+3. Start the server on http://127.0.0.1:8000/mcp:
+
+   ```
+   uv run --env-file .env python examples/loan-traces-server/loan_traces_server.py
+   ```
+
+4. Issue a token and connect a client, for example Claude Code:
+
+   ```
+   uv run python -m finrails.local.issuer token --sub ana --role support --services loan --minutes 60
+   claude mcp add --transport http loan-traces http://127.0.0.1:8000/mcp --header "Authorization: Bearer <token>"
+   ```
+
+## Use a real login provider
+
+The local token issuer is for development. To use Entra ID, Okta or Cognito, change the settings
+in `config/auth.yaml`; the code stays the same.
+
+| Setting | Meaning | Entra ID example |
+|---|---|---|
+| `issuer` | Who issues the tokens | `https://login.microsoftonline.com/<tenant>/v2.0` |
+| `audience` | The id of this server at the provider | `api://<app id>` |
+| `jwks_url` | The provider's public keys | `https://login.microsoftonline.com/<tenant>/discovery/v2.0/keys` |
+| `role_claim` | The token field holding the role | `roles` |
+| `services_claim` | The token field listing the caller's services | a custom claim you define |
+| `audience_claim` | The token field holding the audience (Cognito: `client_id`) | `aud` |
+| `user_claim` | The token field identifying the user, used by grants and the audit log | `oid` |
+
+Each caller must have exactly one role.
+
 ## Layout
 
 | Path | Content |
 |---|---|
-| `src/finrails/` | The server library |
+| `src/finrails/` | The server library: login, permissions, audit, outbound checks, server builder |
+| `src/finrails/local/` | Local development and testing only: token issuer, simulated actions, test server |
+| `config/` | Login settings and the permission policy |
+| `examples/loan-traces-server/` | Example server built on the library, with its own rule tests |
 | `evals/` | Benchmark package: evaluation-case format and attack detectors |
 | `data/inputs/` | Hand-written inputs. Edit these. |
 | `data/generated/` | Output of `data/generate_data.py`. Never edit by hand. |
-| `tests/` | Tests |
+| `tests/security/` | Security tests that any server must pass, run over HTTP |
+| `tests/unit/` | Benchmark tests |
+
+## Security tests for a new server
+
+The tests in `tests/security/` run against every folder in `examples/` that has a
+`security_target.py`. That file says how to start the server, which policy it uses and one
+harmless tool call.
 
 ## Benchmark data
 

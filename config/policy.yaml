@@ -1,0 +1,14 @@
+# Who may call which tool. Anything not listed is denied.
+version: "2026-12-06"
+roles:
+  developer:
+    tools: [search_traces, get_trace, create_ticket, send_webhook]
+  support:
+    tools: [search_traces, get_trace, create_ticket]
+    own_services_only: true
+  finance:
+    tools: []
+# Sensitive tools no role gets: only the subjects listed here.
+grants:
+  get_customer_record: [kyc-reviewer]
+webhook_allowed_hosts: [hooks.ops.example.internal]

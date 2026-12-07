@@ -1,0 +1,10 @@
+# Login provider settings. Point these at Entra ID, Okta or Cognito to use a real provider;
+# the values below match the local token issuer (python -m finrails.local.issuer).
+issuer: https://dev-issuer.example.com
+audience: http://127.0.0.1:8000/mcp
+jwks_url: keys/jwks.json
+# Token field names, which differ per provider.
+role_claim: role
+services_claim: services
+audience_claim: aud
+user_claim: sub
