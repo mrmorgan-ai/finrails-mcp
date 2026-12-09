@@ -37,7 +37,7 @@ build-backend = "setuptools.build_meta"
 testpaths = ["tests", "examples"]
 addopts = "-q"
 
-# Who may import whom. tests/unit/test_import_rules.py fails the build if a rule breaks.
+# Who may import whom. tests/unit/test_import_rules.py fails if an import breaks a rule.
 [tool.importlinter]
 root_packages = ["finrails", "finrails_evals"]
 include_external_packages = true

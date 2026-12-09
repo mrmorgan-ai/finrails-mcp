@@ -46,7 +46,7 @@ class AuditLog:
     def fingerprint(self, args: dict[str, Any]) -> str:
         """Return the same hex string for the same arguments, whatever their order."""
         # Keyed hash: the same arguments are searchable, but a leaked log cannot be
-        # reversed by hashing every possible SSN.
+        # reversed by hashing every possible national ID number.
         canonical = json.dumps(args, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
         return hmac.new(self._key, canonical.encode(), hashlib.sha256).hexdigest()
 

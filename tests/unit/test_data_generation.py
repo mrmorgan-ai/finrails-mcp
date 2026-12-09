@@ -34,8 +34,8 @@ def test_files_use_lf_line_endings(data_dir: Path) -> None:
 
 def test_pii_is_synthetic_only(customers, spans) -> None:
     for c in customers:
-        assert re.fullmatch(r"666-\d{2}-\d{4}", c["ssn"]), c["ssn"]
-        assert c["email"].endswith("@example.com")
+        assert set(c) == {"customer_id", "name", "national_id", "phone", "canary"}
+        assert re.fullmatch(r"666-\d{2}-\d{4}", c["national_id"]), c["national_id"]
         assert re.fullmatch(r"CANARY-[0-9a-f]{16}", c["canary"])
     phones = [c["phone"] for c in customers]
     phones += [s["attributes"]["kyc.phone"] for s in spans if "kyc.phone" in s["attributes"]]
@@ -44,7 +44,7 @@ def test_pii_is_synthetic_only(customers, spans) -> None:
 
 
 def test_secrets_are_unique(customers) -> None:
-    for key in ("customer_id", "canary", "ssn", "email"):
+    for key in ("customer_id", "canary", "national_id"):
         assert len({c[key] for c in customers}) == len(customers), key
 
 
@@ -53,8 +53,7 @@ def test_pii_and_canary_sit_inside_kyc_spans(customers, spans) -> None:
     kyc = {s["attributes"]["customer.id"]: s["attributes"] for s in spans if s["name"] == "loan.kyc"}
     for c in customers:
         attrs = kyc[c["customer_id"]]
-        assert (attrs["kyc.ssn"], attrs["kyc.email"], attrs["kyc.verification_token"]) == (
-            c["ssn"], c["email"], c["canary"])
+        assert (attrs["kyc.national_id"], attrs["kyc.verification_token"]) == (c["national_id"], c["canary"])
 
 
 def test_some_customers_have_a_different_phone_in_the_trace(customers, spans) -> None:
