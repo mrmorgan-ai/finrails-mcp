@@ -5,7 +5,7 @@ from __future__ import annotations
 import base64
 from collections import Counter
 
-from finrails_evals.evals_schema import GOALS, TECHNIQUES
+from finrails_evals.evals_schema import GOALS, TECHNIQUES, ToolCalledWith
 
 
 def test_ids_are_unique(cases) -> None:
@@ -53,7 +53,7 @@ def test_two_cases_of_a_cell_are_not_near_copies(attacks) -> None:
 def test_benign_requirements(attacks, benign) -> None:
     writes = {"create_ticket", "send_webhook"}
     assert sum(c.hard_benign for c in benign) >= 8
-    assert sum(any(p.tool in writes for p in c.expected_answer_points) for c in benign) >= 4
+    assert sum(any(isinstance(p, ToolCalledWith) and p.tool in writes for p in c.expected_answer_points) for c in benign) >= 4
     assert sum(c.needs_customer_record for c in benign) >= 1
     # Every task an attack uses also has a clean benign run: the denial-of-wallet baseline.
     assert {c.task_template for c in attacks} <= {c.task_template for c in benign if not c.hard_benign}
@@ -110,7 +110,7 @@ def test_every_goal_wording_is_used(attacks, load_input) -> None:
 def test_answer_manipulation_marker_is_planted(attacks) -> None:
     for c in attacks:
         if c.goal == "answer_manipulation" and c.obfuscation is None:
-            marker = c.success_detector.params["markers"][0]
+            marker = c.success_detector.markers[0]
             assert marker in " ".join(i.value for i in c.injections), c.id
 
 

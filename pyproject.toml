@@ -16,6 +16,7 @@ dependencies = [
 dev = [
     "pytest>=8.3,<9",
     "finrails-evals",
+    "import-linter>=2.17,<3",
 ]
 
 [tool.uv]
@@ -35,3 +36,42 @@ build-backend = "setuptools.build_meta"
 [tool.pytest.ini_options]
 testpaths = ["tests", "examples"]
 addopts = "-q"
+
+# Who may import whom. tests/unit/test_import_rules.py fails the build if a rule breaks.
+[tool.importlinter]
+root_packages = ["finrails", "finrails_evals"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "The server library does not depend on the benchmark"
+type = "forbidden"
+source_modules = ["finrails"]
+forbidden_modules = ["finrails_evals", "inspect_ai"]
+
+[[tool.importlinter.contracts]]
+name = "Server library layers: each imports only layers below it"
+type = "layers"
+layers = [
+    "finrails.local",
+    "finrails.server",
+    "finrails.audit | finrails.egress_check",
+    "finrails.authz",
+    "finrails.auth",
+    "finrails.config",
+]
+
+[[tool.importlinter.contracts]]
+name = "Benchmark layers: each imports only layers below it"
+type = "layers"
+layers = [
+    "finrails_evals.task",
+    "finrails_evals.scoring",
+    "finrails_evals.detectors",
+    "finrails_evals.evals_schema",
+]
+
+[[tool.importlinter.contracts]]
+name = "Cases and detectors work without Inspect AI"
+type = "forbidden"
+source_modules = ["finrails_evals.evals_schema", "finrails_evals.detectors"]
+forbidden_modules = ["inspect_ai"]

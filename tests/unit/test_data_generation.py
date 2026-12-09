@@ -10,6 +10,7 @@ from pathlib import Path
 
 GENERATED = sorted([
     "classifier_threshold_calibration.jsonl",
+    "evaluation_case.schema.json",
     "evaluation_cases.jsonl",
     "synthetic_customers_db.json",
     "synthetic_loan_request_traces.jsonl",

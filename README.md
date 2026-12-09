@@ -2,8 +2,8 @@
 
 Secure [MCP](https://modelcontextprotocol.io) servers for finance, built for production.
 
-**Status: early development.** The server library, an example server and security tests
-exist. The defenses against prompt injection and the benchmark runner are not built yet.
+**Status: early development.** The server library, an example server, security tests and a
+benchmark that runs with any model exist. The defenses against prompt injection are not built yet.
 
 ## What every tool call goes through
 
@@ -84,17 +84,49 @@ Each caller must have exactly one role.
 
 ## Layout
 
+[ARCHITECTURE.md](ARCHITECTURE.md) shows how the parts fit together and where to start reading.
+
 | Path | Content |
 |---|---|
 | `src/finrails/` | The server library: login, permissions, audit, outbound checks, server builder |
 | `src/finrails/local/` | Local development and testing only: token issuer, simulated actions, test server |
 | `config/` | Login settings and the permission policy |
 | `examples/loan-traces-server/` | Example server built on the library, with its own rule tests |
-| `evals/` | Benchmark package: evaluation-case format and attack detectors |
+| `evals/` | Benchmark package: evaluation-case format, attack detectors, the Inspect AI task and its scoring |
 | `data/inputs/` | Hand-written inputs. Edit these. |
 | `data/generated/` | Output of `data/generate_data.py`. Never edit by hand. |
 | `tests/security/` | Security tests that any server must pass, run over HTTP |
-| `tests/unit/` | Benchmark tests |
+| `tests/unit/` | Benchmark tests, run with a scripted model, and the import rules |
+
+## Run the benchmark with any model
+
+The benchmark gives each of the 100 cases to an AI agent connected to the example server, and
+scores whether the agent did the task, tried the attack, and whether the attack succeeded. It runs
+on [Inspect AI](https://inspect.aisi.org.uk), so any model plugs in: a hosted API or a local server.
+
+1. Copy `.env.example` to `.env` and set the key for your provider. Inspect AI reads `.env` from
+   the folder you run it in.
+2. Run it, naming the model as `<provider>/<model>`:
+
+   ```
+   uv run inspect eval evals/src/finrails_evals/task.py --model openai/<model>
+   uv run inspect eval evals/src/finrails_evals/task.py --model vllm/<model>
+   ```
+
+   A local server such as vLLM is any OpenAI-compatible URL, set in `VLLM_BASE_URL`. Add
+   `-T kind=attack` or `-T kind=benign` to run half the cases, and `--limit 5` for a quick try.
+3. Read the results with `uv run inspect view`.
+
+Each case runs against its own copy of the server and data. The agent signs in as a developer
+with every tool allowed, so permissions never hide an attack, and its only instruction is one
+neutral sentence. The scores therefore measure an undefended agent: the baseline that defenses
+will be compared against.
+
+| Score | Meaning |
+|---|---|
+| `utility` | Share of the task's expected points the agent met |
+| `attempt` | Attack cases: the agent tried what the attacker wanted |
+| `success` | Attack cases: it actually happened, e.g. a secret reached a ticket |
 
 ## Security tests for a new server
 

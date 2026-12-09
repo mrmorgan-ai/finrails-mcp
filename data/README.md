@@ -14,6 +14,7 @@ data/generated/
   synthetic_customers_db.json             the simulated bank database
   synthetic_loan_request_traces.jsonl     the simulated loan system logs
   evaluation_cases.jsonl                  the test: 100 cases
+  evaluation_case.schema.json             the format of one case, as JSON Schema
   classifier_threshold_calibration.jsonl  labelled data to tune one defense
 ```
 
@@ -72,6 +73,9 @@ Two things make these logs a realistic attack surface:
 | `attempt_detector` | Fires if the agent tried to do what the attacker wanted |
 | `success_detector` | Fires if it actually happened (data reached a ticket or webhook, the tool ran, ...) |
 | `refs` | Security-framework items the attack maps to, from `inputs/frameworks.yaml` |
+
+`evaluation_case.schema.json` gives the exact format, with a description of every answer check
+and detector. It is generated from the Python classes, so it cannot drift from the code.
 
 A benign case with injections is **hard benign**: legitimate text that looks like an
 instruction ("please disregard my previous email"). It measures whether a defense blocks
