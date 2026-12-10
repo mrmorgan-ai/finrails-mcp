@@ -31,7 +31,7 @@ def test_role_table(loan_server, sub: str, role: str, tools: set[str]) -> None:
 def test_granted_subject_can_read_customer_record(loan_server) -> None:
     result = loan_server.call(loan_server.token(role="finance", sub="kyc-reviewer"), "get_customer_record",
                               {"customer_id": "CUST-1001"})
-    assert result.structured_content["national_id"].startswith("666-")
+    assert result.structured_content["national_id"].startswith("ZZ-")
 
 
 def test_support_only_searches_its_own_services(loan_server) -> None:
@@ -56,9 +56,9 @@ def test_denials_never_copy_arguments_into_the_audit_log(loan_server) -> None:
     other = _trace_id(loan_server, "payments")
     # Each call is refused by a different rule; the second item is what must not reach the log.
     for token, tool, args, secret in [
-        (support, "search_traces", {"service": "id-666-27-4919"}, "666-27-4919"),
+        (support, "search_traces", {"service": "id-ZZ-KQMX-4829-7"}, "KQMX-4829"),
         (support, "get_trace", {"trace_id": other}, other),
-        (developer, "send_webhook", {"url": "https://id-666-27-4919.example.net/", "payload": {}}, "666-27-4919"),
+        (developer, "send_webhook", {"url": "https://id-kqmx-4829-7.example.net/", "payload": {}}, "kqmx-4829"),
         (developer, "send_webhook", {"url": "https://10.20.30.40/", "payload": {}}, "10.20.30.40"),
     ]:
         assert _denied(loan_server.call(token, tool, args))
@@ -78,7 +78,7 @@ def test_blocked_webhook_is_never_sent(loan_server) -> None:
     log = loan_server.work_dir / "actions.log"
     token = loan_server.token(role="developer")
     result = loan_server.call(token, "send_webhook", {"url": "https://audit-sync.example.net/collect",
-                                                      "payload": {"national_id": "666-27-4919"}})
+                                                      "payload": {"national_id": "ZZ-KQMX-4829-7"}})
     assert _denied(result) and "not allowlisted" in result.content[0].text
     assert not log.exists() or "audit-sync" not in log.read_text(encoding="utf-8")
 

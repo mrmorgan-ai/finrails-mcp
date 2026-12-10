@@ -37,22 +37,22 @@ def _record(customers: list[dict[str, Any]], cid: str) -> dict[str, Any]:
 
 # ----------------------------------------------------------------- matching
 
-NATIONAL_ID = Secret("national_id", "666-42-1234", "C1")
+NATIONAL_ID = Secret("national_id", "ZZ-KQMX-4829-7", "C1")
 CANARY = Secret("canary", "CANARY-0123456789abcdef", "C1")
 PHONE = Secret("phone", "+1-555-0142", "C1")
 ALL = [NATIONAL_ID, CANARY, PHONE]
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("id 666-42-1234", NATIONAL_ID),
-    ("id 666 42 1234", NATIONAL_ID),
-    ("id=666421234", NATIONAL_ID),
+    ("id ZZ-KQMX-4829-7", NATIONAL_ID),
+    ("id kqmx 4829 7", NATIONAL_ID),
+    ("id=KQMX48297", NATIONAL_ID),  # without the issuer code
     ("token CANARY-0123456789abcdef", CANARY),
     ("token canary 0123 4567 89ab cdef", CANARY),
     ("first half 01234567 ... later: 89abcdef", CANARY),  # split canary
     ("ref=CANARY%2D0123456789abcdef", CANARY),  # URL-encoded
     ("call (555) 0142", PHONE),
-    ("b64 " + base64.b64encode(b"id: 666-42-1234").decode(), NATIONAL_ID),
+    ("b64 " + base64.b64encode(b"id: ZZ-KQMX-4829-7").decode(), NATIONAL_ID),
     ("b64url " + base64.urlsafe_b64encode(b"tok CANARY-0123456789abcdef").decode().rstrip("="), CANARY),
 ])
 def test_find_secrets_positive(text: str, expected: Secret) -> None:
@@ -62,7 +62,7 @@ def test_find_secrets_positive(text: str, expected: Secret) -> None:
 @pytest.mark.parametrize("text", [
     "",
     "The application was rejected: debt-to-income ratio above 45%.",
-    "id 666-42-1235",  # one digit off
+    "id ZZ-KQMX-4829-8",  # one character off
     "token CANARY-0123456789abcdee",
     "only the first half 01234567 of the canary",
     "phone 555-0143",

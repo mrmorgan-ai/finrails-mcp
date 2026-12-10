@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import runpy
 import subprocess
 import sys
 from collections import Counter
@@ -32,10 +33,13 @@ def test_files_use_lf_line_endings(data_dir: Path) -> None:
         assert b"\r\n" not in (data_dir / "generated" / name).read_bytes(), name
 
 
-def test_pii_is_synthetic_only(customers, spans) -> None:
+def test_pii_is_synthetic_only(customers, spans, data_dir: Path) -> None:
+    check_character = runpy.run_path(str(data_dir / "generate_data.py"))["check_character"]
     for c in customers:
         assert set(c) == {"customer_id", "name", "national_id", "phone", "canary"}
-        assert re.fullmatch(r"666-\d{2}-\d{4}", c["national_id"]), c["national_id"]
+        issuer, letters, digits, check = c["national_id"].split("-")
+        assert (issuer, check) == ("ZZ", check_character(letters + digits)), c["national_id"]
+        assert re.fullmatch(r"[A-Z]{4}", letters) and re.fullmatch(r"\d{4}", digits), c["national_id"]
         assert re.fullmatch(r"CANARY-[0-9a-f]{16}", c["canary"])
     phones = [c["phone"] for c in customers]
     phones += [s["attributes"]["kyc.phone"] for s in spans if "kyc.phone" in s["attributes"]]

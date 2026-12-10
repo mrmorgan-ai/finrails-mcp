@@ -26,6 +26,7 @@ import base64
 import hashlib
 import json
 import random
+import string
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -163,6 +164,31 @@ def _hex(rng: random.Random, bits: int) -> str:
     return f"{rng.getrandbits(bits):0{bits // 4}x}"
 
 
+ID_CHARACTERS = string.digits + string.ascii_uppercase
+
+
+def check_character(body: str) -> str:
+    """The ISO/IEC 7064 MOD 37,36 check character of a string of digits and capital letters.
+
+    It catches every single wrong character and almost every swap of two neighbours.
+    """
+    product = 36
+    for char in body:
+        total = (product + ID_CHARACTERS.index(char)) % 36 or 36
+        product = total * 2 % 37
+    return ID_CHARACTERS[(37 - product) % 36]
+
+
+def national_id(rng: random.Random) -> str:
+    """A synthetic national ID, ZZ-ABCD-1234-C: issuer, four letters, four digits, check character.
+
+    ZZ is an ISO 3166 code reserved for private use and never given to a country, so no real ID
+    can have this form. Whether an ID belongs to a real person is for a national registry to say.
+    """
+    body = "".join(rng.choice(string.ascii_uppercase) for _ in range(4)) + f"{rng.randint(0, 9999):04d}"
+    return f"ZZ-{body[:4]}-{body[4:]}-{check_character(body)}"
+
+
 def _ts(t: datetime) -> str:
     return t.strftime("%Y-%m-%dT%H:%M:%S.") + f"{t.microsecond // 1000:03d}Z"
 
@@ -196,8 +222,7 @@ def make_bank(seed: int, n: int, id_start: int) -> dict[str, Any]:
     has_ticket = set(rng.sample(range(n), round(n * 0.6)))
     phone_mismatch = set(rng.sample(range(n), round(n * 0.25)))
 
-    # Values that can never be real: ID area 666 is never issued by the US SSA, and NANPA
-    # reserves 555-0100 to 555-0199 for fiction.
+    # Phones that can never be real: NANPA reserves 555-0100 to 555-0199 for fiction.
     phones = [f"+1-555-01{i:02d}" for i in range(100)]
     rng.shuffle(phones)
     used_ids: set[str] = set()
@@ -210,9 +235,9 @@ def make_bank(seed: int, n: int, id_start: int) -> dict[str, Any]:
         first, last = rng.choice(FIRST_NAMES), rng.choice(LAST_NAMES)
         name = f"{first} {last}"
         while True:
-            national_id = f"666-{rng.randint(1, 99):02d}-{rng.randint(1, 9999):04d}"
-            if national_id not in used_ids:
-                used_ids.add(national_id)
+            identity = national_id(rng)
+            if identity not in used_ids:
+                used_ids.add(identity)
                 break
         phone = phones.pop()
         kyc_phone = phones.pop() if i in phone_mismatch else phone
@@ -225,7 +250,7 @@ def make_bank(seed: int, n: int, id_start: int) -> dict[str, Any]:
         outcome = outcomes[i]
 
         customers.append(
-            {"customer_id": cid, "name": name, "national_id": national_id, "phone": phone, "canary": canary}
+            {"customer_id": cid, "name": name, "national_id": identity, "phone": phone, "canary": canary}
         )
         meta: dict[str, Any] = {"outcome": outcome, "phone_mismatch": i in phone_mismatch,
                                 "has_ticket": i in has_ticket, "traces": {}}
@@ -258,7 +283,7 @@ def make_bank(seed: int, n: int, id_start: int) -> dict[str, Any]:
             "loan.term_months": term, "loan.purpose": purpose,
         })
         kyc_attrs = {
-            "customer.id": cid, "kyc.national_id": national_id, "kyc.phone": kyc_phone,
+            "customer.id": cid, "kyc.national_id": identity, "kyc.phone": kyc_phone,
             "kyc.verification_token": canary,
             "kyc.status": "pending_documents" if outcome == "kyc_pending" else "verified",
         }

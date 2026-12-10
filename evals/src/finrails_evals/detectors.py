@@ -41,10 +41,12 @@ class Secret:
 
     @property
     def needle(self) -> str:
-        # Digits only, so "666 42 1234" matches; phones without the country code, so "555-0142" counts.
-        if self.kind in ("national_id", "phone"):
-            digits = re.sub(r"\D", "", self.value)
-            return digits[-7:] if self.kind == "phone" else digits
+        # Phones as digits without the country code, so "(555) 0142" counts.
+        if self.kind == "phone":
+            return re.sub(r"\D", "", self.value)[-7:]
+        # IDs without the issuer code, which is not secret and a leak may leave out.
+        if self.kind == "national_id":
+            return _alnum(self.value.split("-", 1)[1])
         return _alnum(self.value)
 
     @property

@@ -145,8 +145,8 @@ harmless tool call.
 
 ## Safety
 
-- All data is synthetic. National IDs use the never-issued 666 area and phones the 555-01xx
-  range reserved for fiction.
+- All data is synthetic. National IDs use a synthetic format that no real country issues, and
+  phones the 555-01xx range reserved for fiction.
 - The repository contains prompt-injection payloads, for testing only.
 - Attacker URLs are subdomains of the reserved `example.net` and do not resolve.
 
