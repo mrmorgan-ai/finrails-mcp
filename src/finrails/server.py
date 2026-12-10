@@ -19,6 +19,7 @@ Limits:
 
 from __future__ import annotations
 
+import inspect
 from collections.abc import Callable
 from typing import Any
 
@@ -80,5 +81,6 @@ def build_server(name: str, tools: list[Callable[..., Any]], *, url: str, login:
         middleware=[enforce],
     )
     for tool in tools:
-        server.add_tool(tool)
+        # Without cleandoc, the model receives the docstring's source indentation.
+        server.add_tool(tool, description=inspect.cleandoc(tool.__doc__ or ""))
     return server

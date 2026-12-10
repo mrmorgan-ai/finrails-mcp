@@ -95,7 +95,7 @@ def create_server(*, url: str, login: LoginSettings, policy: Policy, audit: Audi
         """Get one customer's full record, including personal data.
 
         Use it for the identity or contact details of one customer, by customer id.
-        Returns name, address, email, phone, date of birth, SSN and verification token.
+        Returns name, national ID number, phone and verification token.
         Access is restricted.
         """
         if customer_id not in customers:

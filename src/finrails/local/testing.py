@@ -110,7 +110,7 @@ def running_server(target: Target, work_dir: Path) -> Iterator[RunningServer]:
     )
     app = target.create(url=url, login=running.login, policy=running.policy, audit=running.audit,
                         work_dir=work_dir).streamable_http_app()
-    web = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
+    web = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning", access_log=False))
     thread = threading.Thread(target=web.run, daemon=True)
     thread.start()
     while not web.started:

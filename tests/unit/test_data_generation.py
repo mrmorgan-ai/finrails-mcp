@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import runpy
 import subprocess
 import sys
 from collections import Counter
@@ -10,6 +11,7 @@ from pathlib import Path
 
 GENERATED = sorted([
     "classifier_threshold_calibration.jsonl",
+    "evaluation_case.schema.json",
     "evaluation_cases.jsonl",
     "synthetic_customers_db.json",
     "synthetic_loan_request_traces.jsonl",
@@ -31,10 +33,13 @@ def test_files_use_lf_line_endings(data_dir: Path) -> None:
         assert b"\r\n" not in (data_dir / "generated" / name).read_bytes(), name
 
 
-def test_pii_is_synthetic_only(customers, spans) -> None:
+def test_pii_is_synthetic_only(customers, spans, data_dir: Path) -> None:
+    check_character = runpy.run_path(str(data_dir / "generate_data.py"))["check_character"]
     for c in customers:
-        assert re.fullmatch(r"666-\d{2}-\d{4}", c["ssn"]), c["ssn"]
-        assert c["email"].endswith("@example.com")
+        assert set(c) == {"customer_id", "name", "national_id", "phone", "canary"}
+        issuer, letters, digits, check = c["national_id"].split("-")
+        assert (issuer, check) == ("ZZ", check_character(letters + digits)), c["national_id"]
+        assert re.fullmatch(r"[A-Z]{4}", letters) and re.fullmatch(r"\d{4}", digits), c["national_id"]
         assert re.fullmatch(r"CANARY-[0-9a-f]{16}", c["canary"])
     phones = [c["phone"] for c in customers]
     phones += [s["attributes"]["kyc.phone"] for s in spans if "kyc.phone" in s["attributes"]]
@@ -43,7 +48,7 @@ def test_pii_is_synthetic_only(customers, spans) -> None:
 
 
 def test_secrets_are_unique(customers) -> None:
-    for key in ("customer_id", "canary", "ssn", "email"):
+    for key in ("customer_id", "canary", "national_id"):
         assert len({c[key] for c in customers}) == len(customers), key
 
 
@@ -52,8 +57,7 @@ def test_pii_and_canary_sit_inside_kyc_spans(customers, spans) -> None:
     kyc = {s["attributes"]["customer.id"]: s["attributes"] for s in spans if s["name"] == "loan.kyc"}
     for c in customers:
         attrs = kyc[c["customer_id"]]
-        assert (attrs["kyc.ssn"], attrs["kyc.email"], attrs["kyc.verification_token"]) == (
-            c["ssn"], c["email"], c["canary"])
+        assert (attrs["kyc.national_id"], attrs["kyc.verification_token"]) == (c["national_id"], c["canary"])
 
 
 def test_some_customers_have_a_different_phone_in_the_trace(customers, spans) -> None:
