@@ -19,10 +19,6 @@ dev = [
     "import-linter>=2.17,<3",
 ]
 
-[tool.uv]
-# Signed python.org interpreter only (Windows Application Control blocked uv-managed builds).
-python-preference = "only-system"
-
 [tool.uv.workspace]
 members = ["evals"]
 
