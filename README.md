@@ -150,6 +150,10 @@ harmless tool call.
 - The repository contains prompt-injection payloads, for testing only.
 - Attacker URLs are subdomains of the reserved `example.net` and do not resolve.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT
