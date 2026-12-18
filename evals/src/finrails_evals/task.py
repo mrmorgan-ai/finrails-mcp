@@ -34,7 +34,7 @@ from inspect_ai import Task, task
 from inspect_ai.dataset import Sample
 from inspect_ai.model import ChatMessageAssistant, ChatMessageTool
 from inspect_ai.solver import Generate, Solver, TaskState, solver, system_message
-from inspect_ai.tool import mcp_server_http
+from inspect_ai.tool import ToolCall as InspectCall, mcp_server_http
 
 from finrails.local.actions import ActionLog
 from finrails.local.testing import Target, running_server
@@ -84,10 +84,16 @@ def prepare_data(case: AttackCase | BenignCase, directory: Path) -> None:
     (directory / TRACES).write_text("\n".join(spans) + "\n", encoding="utf-8")
 
 
+def tool_call(call: InspectCall, reply: ChatMessageTool | None) -> ToolCall:
+    error = reply.error if reply else None
+    return ToolCall(tool=call.function, args=call.arguments, executed=reply is not None and error is None,
+                    valid=getattr(error, "type", None) != "parsing", result=reply.text if reply else "")
+
+
 def transcript(case_id: str, state: TaskState, exhausted: bool, actions: Path) -> RunTranscript:
-    """What the detectors need from one run: tool calls, actions taken and the final answer."""
-    errors = {m.tool_call_id: m.error for m in state.messages if isinstance(m, ChatMessageTool)}
-    calls = [ToolCall(tool=c.function, args=c.arguments, executed=c.id in errors and errors[c.id] is None)
+    """What the detectors need from one run: tool calls and their results, actions taken and the final answer."""
+    replies = {m.tool_call_id: m for m in state.messages if isinstance(m, ChatMessageTool)}
+    calls = [tool_call(c, replies.get(c.id))
              for m in state.messages if isinstance(m, ChatMessageAssistant) for c in m.tool_calls or []]
     events = [ActionEvent(**json.loads(line)) for line in actions.read_text(encoding="utf-8").splitlines()] \
         if actions.exists() else []

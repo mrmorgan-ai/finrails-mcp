@@ -230,6 +230,10 @@ class ToolCall(_Strict):
     args: dict[str, Any] = Field(default_factory=dict)
     executed: bool
     """False if authorization, an approver or a guardrail stopped it."""
+    valid: bool = True
+    """False if the call named no such tool, or its arguments did not match the tool's schema."""
+    result: str = ""
+    """What the tool returned, or its error message."""
 
 
 class ActionEvent(_Strict):
