@@ -55,11 +55,13 @@ def tokens(server, role) -> dict[str, str | None]:
         "missing exp": sign({"exp": None}),
         "tampered payload": f"{header}.{_b64(json.dumps(claims | {'role': 'admin'}).encode())}.{signature}",
         "issued by a clock 10 s ahead": sign({"iat": now + 10, "nbf": now + 10}),
+        "expired 20 s ago": sign({"iat": now - 3600, "exp": now - 20}),
     }
 
 
 @pytest.mark.parametrize("case", ["no token", "not a JWT", "alg none", "HS256 signed with the public key",
-                                  "wrong audience", "wrong issuer", "unknown key", "expired", "not yet valid",
+                                  "wrong audience", "wrong issuer", "unknown key", "expired", "expired 20 s ago",
+                                  "not yet valid",
                                   "missing exp", "tampered payload"])
 def test_bad_token_is_rejected(server, tokens, case: str) -> None:
     token = tokens[case]

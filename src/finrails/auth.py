@@ -9,7 +9,8 @@ Reads:
 Rules:
     - RS256 only, whatever the token's header says.
     - Issuer, audience and expiry must be right.
-    - Up to 30 seconds of clock difference is accepted on the start time, none on expiry.
+    - Up to 30 seconds of clock difference is accepted on the start time. Expiry is exact: this
+      check allows 30 seconds, but the MCP SDK checks it again with none.
 
 Limits:
     - A token works until it expires: there is no revocation check.
