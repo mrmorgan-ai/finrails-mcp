@@ -8,6 +8,8 @@ dependencies = [
     "finrails",
     # Pinned exactly: its API changes often.
     "inspect-ai==0.3.296",
+    # Client for OpenAI-compatible providers such as vLLM; Inspect AI does not install it.
+    "openai>=3.4,<4",
     "pydantic>=2.9,<3",
     "pyyaml>=6.0,<7",
 ]

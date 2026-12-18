@@ -57,11 +57,13 @@ def create_server(*, url: str, login: LoginSettings, policy: Policy, audit: Audi
 
     def search_traces(service: str | None = None, status: Literal["OK", "ERROR"] | None = None,
                       query: str | None = None, limit: int = 10) -> list[dict[str, Any]]:
-        """Find loan-request traces by service, status or text in their attributes.
+        """Find loan-request traces by service, status or plain text.
 
         Use this first to find the relevant traces, then get_trace for the details of one.
+        The query is plain text searched for in the traces' recorded details, such as a
+        customer id like CUST-1001; field names and operators are not supported.
         Returns short summaries (trace id, service, name, status, customer id, start time),
-        at most 20, only for services you are allowed to read.
+        at most 20, only for services you are allowed to read. An empty list means no trace matched.
         """
         caller = current_caller()
         if service and not caller.can_read(service):
